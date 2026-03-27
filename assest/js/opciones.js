@@ -22,7 +22,7 @@ export class OpcionesGrafica {
         slantedTextAngle: 45 
       },
       vAxis: {
-        title: 'RATING (SCALE OF 1-10)', 
+        title: 'NIVEL (ESCALA DE 1-10)', 
         titleTextStyle: { 
           color: '#e6c88a',         
           fontName: 'Cinzel',  
