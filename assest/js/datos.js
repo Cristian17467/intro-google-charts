@@ -1,5 +1,3 @@
-// Archivo: Datos.js
-
 export class DatosGrafica {
   constructor() {
     this.filas = [];
@@ -16,23 +14,17 @@ export class DatosGrafica {
       let minMostrado = minutos === 0 ? '00' : '30';
       let etiquetaHora = `${horaMostrada}:${minMostrado} ${periodo}`;
 
-      // --- LA NUEVA LÓGICA DE CRECIMIENTO ---
-      // Calculamos qué tan avanzados estamos en el ciclo (de 0.0 a 1.0)
+      // Crecimiento progresivo durante el día
       let progreso = i / (cantidad > 1 ? cantidad - 1 : 1); 
-      
-      // La base va subiendo de 1 hasta 9.5 a lo largo del día
       let baseMotivacion = 1 + (progreso * 8.5);
-      let baseEnergia = 0.5 + (progreso * 8.5); // La energía empieza un poco más baja
+      let baseEnergia = 0.5 + (progreso * 8.5); 
 
-      // Le añadimos un poquito de "ruido" al azar (+ o - 1) para que no sea una línea perfecta
       let ruidoMotivacion = (Math.random() * 2) - 1; 
       let ruidoEnergia = (Math.random() * 2) - 1;
 
-      // Sumamos la base + el ruido
       let motivacion = baseMotivacion + ruidoMotivacion;
       let energia = baseEnergia + ruidoEnergia;
 
-      // Nos aseguramos de que ningún número se pase de 10 ni baje de 0
       motivacion = Math.max(0, Math.min(10, motivacion)).toFixed(1);
       energia = Math.max(0, Math.min(10, energia)).toFixed(1);
 

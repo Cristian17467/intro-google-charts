@@ -1,5 +1,3 @@
-// Archivo: main.js
-
 import { DatosGrafica } from './datos.js';
 import { OpcionesGrafica } from './opciones.js';
 
@@ -16,36 +14,26 @@ class GestorGrafica {
     this.misOpciones = new OpcionesGrafica();
     this.chart = null; 
 
-    // Generamos los datos iniciales
     const valorInicial = parseInt(this.slider.value);
     this.misDatos.generarDatosAleatorios(valorInicial);
 
-    // === INYECCIÓN DINÁMICA DEL FAVICON ===
-    // Usamos un icono SVG generado por texto (o puedes poner './assest/img/mi-icono.png')
-    const iconoGrafica = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>";
+    // Favicon Dinámico
+    const iconoGrafica = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>";
     this.establecerFavicon(iconoGrafica);
   }
 
-  // === NUEVO MÉTODO: GESTIONA EL FAVICON ===
   establecerFavicon(urlImagen) {
-    // 1. Buscamos si ya hay una etiqueta de favicon en el HTML
     let link = document.querySelector("link[rel~='icon']");
-    
-    // 2. Si no existe, creamos la etiqueta <link> desde cero
     if (!link) {
         link = document.createElement('link');
         link.rel = 'icon';
-        // La inyectamos en el <head> del documento
         document.head.appendChild(link);
     }
-    
-    // 3. Le asignamos la ruta de la imagen
     link.href = urlImagen;
   }
 
   iniciar() {
     google.charts.load('current', { packages: ['corechart', 'bar'] });
-    
     google.charts.setOnLoadCallback(() => {
       this.dibujarGrafica();
       this.configurarEventos();
@@ -58,9 +46,13 @@ class GestorGrafica {
       this.textoSlider.textContent = nuevaCantidad;
       
       this.ocultarDetalles(); 
-      
       this.misDatos.generarDatosAleatorios(nuevaCantidad);
       this.dibujarGrafica();
+    });
+
+    // Hace la gráfica responsiva al cambiar el tamaño de la ventana
+    window.addEventListener('resize', () => {
+        if(this.chart) this.dibujarGrafica();
     });
   }
 
@@ -96,9 +88,12 @@ class GestorGrafica {
             const nombreSerie = dataTable.getColumnLabel(columna);
             const valorExacto = dataTable.getValue(fila, columna);
 
+            // Cambiamos el color del texto a Cobre si es energía o azul si es motivación
+            const colorTexto = columna === 1 ? '#5dade2' : '#cd7f32';
+
             this.textoDetalles.innerHTML = `
                 A las <strong>${horaFormateada}</strong>, tu nivel de 
-                <span class="fw-bold text-primary">${nombreSerie}</span> 
+                <span class="fw-bold" style="color: ${colorTexto};">${nombreSerie}</span> 
                 fue de <strong>${valorExacto}</strong> sobre 10.
             `;
             
@@ -116,6 +111,6 @@ class GestorGrafica {
   }
 }
 
-// === EJECUCIÓN ===
+// Ejecución
 const miGraficaApp = new GestorGrafica('chart_div', 'puntosSlider', 'valorSlider');
 miGraficaApp.iniciar();
