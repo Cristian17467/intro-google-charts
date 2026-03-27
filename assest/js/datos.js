@@ -5,41 +5,72 @@ export class DatosGrafica {
 
   generarDatosAleatorios(cantidad) {
     this.filas = []; 
-    let horas = 8;   
-    let minutos = 0;
+    // Mantenemos el rango del día de 8 AM a 6 PM (10 horas)
+    const startTimeHours = 8.0;
+    const dayRangeHours = 10.0;
+    const noonTimeHours = 12.0; // El mediodía
+    
+    // Parámetros de la curva premium
+    const peakRatingMot = 9.3;  // Pico de motivación cerca de 10
+    const peakRatingEne = 9.8;  // Pico de energía más alto
+    const varianceMot = 10;     // Qué tan ancha es la curva de motivación
+    const varianceEne = 12;     // La energía se mantiene alta un poco más
 
     for (let i = 0; i < cantidad; i++) {
-      let periodo = horas >= 12 ? 'pm' : 'am';
-      let horaMostrada = horas > 12 ? horas - 12 : horas;
-      let minMostrado = minutos === 0 ? '00' : '30';
-      let etiquetaHora = `${horaMostrada}:${minMostrado} ${periodo}`;
+      // Calculamos la hora exacta de esta medición dentro del rango del día
+      // Progreso va de 0.0 a 1.0 a lo largo de las mediciones
+      const progreso = cantidad > 1 ? i / (cantidad - 1) : 0;
+      const currentHour = startTimeHours + progreso * dayRangeHours;
+      
+      // Creamos la etiqueta formateada para el eje X (como 8:00 AM)
+      const labelTime = this.formatHourToLabel(currentHour);
 
-      // Crecimiento progresivo durante el día
-      let progreso = i / (cantidad > 1 ? cantidad - 1 : 1); 
-      let baseMotivacion = 1 + (progreso * 8.5);
-      let baseEnergia = 0.5 + (progreso * 8.5); 
+      // --- LA NUEVA CURVA GAUSSIANA PREMIUM (PIco a mediodía) ---
+      // Distancia en horas al mediodía (puede ser negativa antes, positiva después)
+      const currentHourFractionFromNoon = (currentHour - noonTimeHours);
+      
+      // Calculamos el Rating base siguiendo una función gaussiana (curva premium)
+      // Rating = Pico * e^(- (distancia^2) / (2 * varianza))
+      let baseRatingMot = peakRatingMot * Math.exp(-(Math.pow(currentHourFractionFromNoon, 2)) / (2 * varianceMot));
+      let baseRatingEne = peakRatingEne * Math.exp(-(Math.pow(currentHourFractionFromNoon, 2)) / (2 * varianceEne));
 
-      let ruidoMotivacion = (Math.random() * 2) - 1; 
-      let ruidoEnergia = (Math.random() * 2) - 1;
+      // Añadimos un ruido aleatorio premium sutil (+ o - 0.7) para mayor realismo
+      const noiseMot = (Math.random() * 1.4) - 0.7; 
+      const noiseEne = (Math.random() * 1.4) - 0.7;
 
-      let motivacion = baseMotivacion + ruidoMotivacion;
-      let energia = baseEnergia + ruidoEnergia;
+      // Sumamos la base + el ruido
+      let motivacion = baseRatingMot + noiseMot;
+      let energia = baseRatingEne + noiseEne;
 
+      // Asegurar que ningún número se pase de 10 ni baje de 0
       motivacion = Math.max(0, Math.min(10, motivacion)).toFixed(1);
       energia = Math.max(0, Math.min(10, energia)).toFixed(1);
 
       this.filas.push([
-        { v: [horas, minutos, 0], f: etiquetaHora },
+        { v: labelTime, f: labelTime }, // v para valor ordenado, f para texto mostrado
         parseFloat(motivacion),
         parseFloat(energia)
       ]);
-
-      minutos += 30;
-      if (minutos === 60) {
-        minutos = 0;
-        horas++;
-      }
     }
+  }
+
+  // Pequeña función auxiliar para formatear horas decimales
+  formatHourToLabel(decimalHour) {
+    let hours = Math.floor(decimalHour);
+    let minutes = Math.round((decimalHour - hours) * 60);
+    
+    if (minutes === 60) {
+      minutes = 0;
+      hours++;
+    }
+    
+    let periodo = hours >= 12 ? 'pm' : 'am';
+    let horaMostrada = hours > 12 ? hours - 12 : hours;
+    if (horaMostrada === 0) horaMostrada = 12;
+    
+    let minMostrado = minutes < 10 ? '0' + minutes : minutes;
+    
+    return `${horaMostrada}:${minMostrado} ${periodo}`;
   }
 
   obtenerFilas() {
