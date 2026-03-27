@@ -38,6 +38,7 @@
     <main class="flex-grow-1 d-flex flex-column align-items-center justify-content-center py-5 px-3 w-100">
         
         <section id="seccion-inicio" class="w-100 d-flex flex-column align-items-center view-section fade-in">
+            
             <div class="text-center w-100 mb-4" style="max-width: 1200px;">
                 <h1 class="chart-title text-elegant">MOTIVATION AND ENERGY LEVEL THROUGHOUT THE DAY</h1>
             </div>
@@ -63,11 +64,12 @@
             </div>
 
             <div class="glass-panel text-center mb-4 w-100 mx-auto mt-2" style="max-width: 600px;">
-                <p class="controls-text text-light mb-4">
-                    Número de mediciones a generar: 
-                    <span id="valorSlider" class="dynamic-value text-elegant">20</span>
-                </p>
-                <input type="range" class="form-range custom-slider" id="puntosSlider" min="5" max="20" value="20" step="1">
+                <div class="slider-label">
+                    <i class="bi bi-sliders text-elegant"></i>
+                    <span class="label-text">Mediciones a generar:</span>
+                    <span id="valorSlider" class="dynamic-value">20</span>
+                </div>
+                <input type="range" class="form-range custom-slider mt-3" id="puntosSlider" min="5" max="20" value="20" step="1">
             </div>
         </section>
 
@@ -90,21 +92,18 @@
     </main>
     
     <footer class="footer glass-footer-premium mt-auto py-3 w-100">
-        <div class="container-fluid px-4 d-flex flex-row justify-content-between align-items-center">
-            
-            <div class="text-start">
+        <div class="container-fluid px-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <div class="text-center text-md-start w-100">
                 <p class="mb-0 text-light font-montserrat fs-6">
                     Desarrollado con <i class="bi bi-code-slash text-elegant mx-1"></i> por <strong class="text-elegant tracking-wide">Tu Nombre Aquí</strong> © 2026
                 </p>
             </div>
-            
-            <div class="d-flex gap-3 text-end">
+            <div class="d-flex gap-3 justify-content-center justify-content-md-end w-100">
                 <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
                 <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
                 <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
                 <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
             </div>
-            
         </div>
     </footer>
 
@@ -121,18 +120,14 @@
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
                     
-                    // 1. Quitar la clase activa de todos los botones
                     menuBtns.forEach(b => b.classList.remove('active-link'));
-                    // 2. Agregarla al que fue presionado
                     e.currentTarget.classList.add('active-link');
 
-                    // 3. Ocultar todas las secciones
                     sections.forEach(sec => {
                         sec.classList.remove('d-flex', 'fade-in');
                         sec.classList.add('d-none');
                     });
 
-                    // 4. Mostrar solo la sección que corresponde al target
                     const targetId = e.currentTarget.getAttribute('data-target');
                     const targetSection = document.getElementById(targetId);
                     
@@ -140,7 +135,6 @@
                         targetSection.classList.remove('d-none');
                         targetSection.classList.add('d-flex');
                         
-                        // Pequeño truco para forzar la animación de entrada
                         setTimeout(() => {
                             targetSection.classList.add('fade-in');
                         }, 10);

@@ -38,7 +38,7 @@ body {
     background: rgba(255, 255, 255, 0.02);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(230, 200, 138, 0.15); /* Borde dorado súper sutil */
+    border: 1px solid rgba(230, 200, 138, 0.15);
     border-radius: 16px;
     padding: 2.5rem;
     box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.01), 0 15px 40px rgba(0,0,0,0.6);
@@ -53,7 +53,7 @@ body {
 .font-montserrat { font-family: 'Montserrat', sans-serif; }
 .tracking-wide { letter-spacing: 1.5px; }
 
-/* Efecto de Texto Metálico */
+/* Efecto de Texto Metálico para Títulos */
 .brand-title {
     background: linear-gradient(to right, #e6c88a, #ffffff, #e6c88a);
     -webkit-background-clip: text;
@@ -76,8 +76,8 @@ body {
     font-family: 'Cinzel', serif;
     font-size: 1.4rem;
     letter-spacing: 4px;
-    margin-top: 15px; /* Lo separa de las horas de la gráfica */
-    margin-bottom: 30px; /* Lo separa de la leyenda de abajo */
+    margin-top: 15px; 
+    margin-bottom: 30px; 
     text-transform: uppercase;
 }
 
@@ -139,19 +139,7 @@ body {
     transform: translateY(-5px) scale(1.1);
 }
 
-/* --- CONTROLES Y LEYENDA --- */
-.controls-text {
-    font-size: 1.1rem;
-    font-weight: 300;
-    letter-spacing: 1px;
-}
-
-.dynamic-value {
-    font-size: 1.6rem;
-    font-weight: 600;
-    font-family: 'Cinzel', serif;
-}
-
+/* --- LEYENDA Y COLORES --- */
 .color-box {
     width: 18px;
     height: 18px;
@@ -161,7 +149,38 @@ body {
 .bg-chart-blue { background-color: #0047ab; }
 .bg-chart-red { background-color: #c0392b; }
 
-/* --- SLIDER PERSONALIZADO --- */
+/* --- CONTROLES Y TEXTO DEL SLIDER PREMIUM --- */
+.slider-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.label-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #a0aec0;
+}
+
+.dynamic-value {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Cinzel', serif;
+    background: linear-gradient(to right, #e6c88a, #ffffff, #e6c88a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(230, 200, 138, 0.4);
+    margin-left: 5px;
+}
+
+/* Estilo del input range (Slider) */
 .custom-slider {
     -webkit-appearance: none;
     appearance: none;
@@ -186,7 +205,8 @@ body {
 .custom-slider::-webkit-slider-thumb:hover {
     transform: scale(1.2);
 }
-/* --- ANIMACIÓN PARA EL CAMBIO DE VISTAS (NAVBAR) --- */
+
+/* --- ANIMACIÓN PARA EL CAMBIO DE VISTAS (NAVBAR SPA) --- */
 .view-section {
     opacity: 0;
     transform: translateY(15px);
@@ -196,4 +216,35 @@ body {
 .fade-in {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* --- REGLAS DE RESPONSIVIDAD (MÓVILES Y TABLETS) --- */
+@media (max-width: 992px) {
+    .chart-title { font-size: 1.8rem; }
+    #chart_div { height: 450px !important; }
+}
+
+@media (max-width: 768px) {
+    .chart-title {
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+    }
+    #chart_div { height: 350px !important; }
+    .glass-panel { padding: 1.5rem 1rem; }
+    .axis-label {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    .brand-title { font-size: 1.2rem; }
+    .slider-label { gap: 8px; }
+    .label-text { font-size: 0.8rem; }
+    .dynamic-value { font-size: 1.6rem; }
+}
+
+@media (max-width: 480px) {
+    #chart_div { height: 280px !important; }
+    .color-box {
+        width: 14px;
+        height: 14px;
+    }
 }
