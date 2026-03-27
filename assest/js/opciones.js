@@ -12,20 +12,22 @@ export class OpcionesGrafica {
       hAxis: {
         title: null, 
         format: 'h:mm a',
-        textStyle: { color: 'rgba(255, 255, 255, 0.7)', fontSize: 11, fontName: 'Montserrat' },
+        // ACÁ CAMBIAMOS LOS NÚMEROS DE LAS HORAS A COLOR ORO Y FUENTE CINZEL
+        textStyle: { color: '#e6c88a', fontSize: 13, fontName: 'Cinzel', bold: true },
         gridlines: { color: 'transparent' },
         baselineColor: 'rgba(255, 255, 255, 0.2)'
       },
       vAxis: {
-        title: 'Rating (scale of 1-10)', 
+        title: 'RATING (SCALE OF 1-10)', 
         titleTextStyle: { 
           color: '#e6c88a',         
           fontName: 'Cinzel',  
-          fontSize: 18,             
+          fontSize: 16,             
           bold: true,               
           italic: false             
         },
-        textStyle: { color: 'rgba(255, 255, 255, 0.7)', fontName: 'Montserrat' },
+        // ACÁ CAMBIAMOS LOS NÚMEROS DEL EJE Y (1-10) A COLOR ORO Y FUENTE CINZEL
+        textStyle: { color: '#e6c88a', fontSize: 13, fontName: 'Cinzel', bold: true },
         gridlines: { color: 'rgba(255, 255, 255, 0.05)' },
         viewWindow: { min: 0, max: 10 }
       },

@@ -18,12 +18,19 @@ body {
 
 /* --- CLASES GLASSMORPHISM PREMIUM --- */
 .glass-premium {
-    background: rgba(10, 15, 30, 0.65);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(6, 11, 20, 0.95));
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-bottom: 1px solid rgba(230, 200, 138, 0.25); /* Borde dorado sutil */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.glass-footer-premium {
+    background: linear-gradient(0deg, rgba(6, 11, 20, 0.95), rgba(15, 23, 42, 0.85));
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-top: 1px solid rgba(230, 200, 138, 0.25); /* Borde dorado sutil */
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
 }
 
 .glass-panel {
@@ -33,7 +40,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 2.5rem;
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02), 0 10px 30px rgba(0,0,0,0.3);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02), 0 10px 30px rgba(0,0,0,0.5);
 }
 
 /* --- TIPOGRAFÍA Y COLORES ELEGANTES --- */
@@ -44,6 +51,17 @@ body {
 
 .font-montserrat { font-family: 'Montserrat', sans-serif; }
 .tracking-wide { letter-spacing: 1.5px; }
+
+/* Efecto de Texto Metálico para el Título del Navbar */
+.brand-title {
+    background: linear-gradient(to right, #e6c88a, #ffffff, #e6c88a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(230, 200, 138, 0.3);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+}
 
 .chart-title {
     font-family: 'Cinzel', serif;
@@ -59,20 +77,62 @@ body {
     margin-top: -15px;
 }
 
-/* --- MENÚ NAVBAR --- */
-.nav-hover { transition: color 0.3s ease; }
-.nav-hover:hover { color: #e6c88a !important; }
-.active-link { border-bottom: 2px solid #e6c88a; }
-
-/* --- ICONOS SOCIALES FOOTER --- */
-.social-icon {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1.5rem;
-    transition: all 0.3s ease;
+/* --- MENÚ NAVBAR ANIMADO --- */
+.nav-link {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7) !important;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
 }
+
+.nav-link:hover, .active-link {
+    color: #e6c88a !important;
+    text-shadow: 0 0 10px rgba(230, 200, 138, 0.5);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: #e6c88a;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px #e6c88a;
+}
+
+.nav-link:hover::after, .active-link::after {
+    width: 100%;
+}
+
+/* --- ICONOS SOCIALES FOOTER (Efecto Lujo) --- */
+.social-icon {
+    color: rgba(230, 200, 138, 0.6);
+    font-size: 1.5rem;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+}
+
 .social-icon:hover {
-    color: #e6c88a;
-    transform: translateY(-3px);
+    color: #060b14;
+    background: #e6c88a;
+    border-color: #e6c88a;
+    box-shadow: 0 0 20px rgba(230, 200, 138, 0.8);
+    transform: translateY(-5px) scale(1.1);
 }
 
 /* --- CONTROLES Y LEYENDA --- */
