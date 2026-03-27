@@ -22,6 +22,13 @@ export class DatosGrafica {
     for (let i = 0; i < cantidad; i++) {
       const progreso = cantidad > 1 ? i / (cantidad - 1) : 0;
       const currentHour = startTimeHours + progreso * dayRangeHours;
+      
+      // Convertir decimal a formato de array de tiempo de Google Charts [hora, minuto, segundo]
+      let hours = Math.floor(currentHour);
+      let minutes = Math.round((currentHour - hours) * 60);
+      if (minutes === 60) { minutes = 0; hours++; }
+      
+      const timeOfDayValue = [hours, minutes, 0];
       const labelTime = this.formatHourToLabel(currentHour);
 
       const currentHourFractionFromNoon = (currentHour - noonTimeHours);
@@ -43,7 +50,8 @@ export class DatosGrafica {
       if (energia < eneMin) { eneMin = energia; }
       eneSuma += energia;
 
-      this.filas.push([{ v: labelTime, f: labelTime }, motivacion, energia]);
+      // Se guarda como {v: formato_array_tiempo, f: formato_texto_legible}
+      this.filas.push([{ v: timeOfDayValue, f: labelTime }, motivacion, energia]);
     }
 
     this.estadisticas = {

@@ -102,7 +102,8 @@ class GestorGrafica {
 
   dibujarGrafica() {
     const dataTable = new google.visualization.DataTable();
-    dataTable.addColumn('string', 'Time of Day');
+    // AHORA el eje X es de tipo 'timeofday' para habilitar las líneas de tendencia
+    dataTable.addColumn('timeofday', 'Time of Day');
     dataTable.addColumn('number', 'Motivation Level');
     dataTable.addColumn('number', 'Energy Level');
     
@@ -121,7 +122,6 @@ class GestorGrafica {
         });
     }
     
-    // Pasamos el valor actual del slider para que las opciones se ajusten y no se amontonen
     const valorSlider = parseInt(this.slider.value);
     this.chart.draw(dataTable, this.misOpciones.obtenerConfiguracion(valorSlider));
     
