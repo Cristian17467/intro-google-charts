@@ -1,7 +1,7 @@
 export class DatosGrafica {
   constructor() {
     this.filas = [];
-    this.estadisticas = {}; // Aquí guardaremos los datos para el resumen dinámico
+    this.estadisticas = {}; 
   }
 
   generarDatosAleatorios(cantidad) {
@@ -15,7 +15,6 @@ export class DatosGrafica {
     const varianceMot = 10;     
     const varianceEne = 12;     
 
-    // Variables para calcular estadísticas en tiempo real
     let motMax = 0, motMin = 10, motSuma = 0;
     let eneMax = 0, eneMin = 10, eneSuma = 0;
     let horaPicoMot = "", horaPicoEne = "";
@@ -36,7 +35,6 @@ export class DatosGrafica {
       let motivacion = parseFloat(Math.max(0, Math.min(10, baseRatingMot + noiseMot)).toFixed(1));
       let energia = parseFloat(Math.max(0, Math.min(10, baseRatingEne + noiseEne)).toFixed(1));
 
-      // Lógica de cálculo de estadísticas
       if (motivacion > motMax) { motMax = motivacion; horaPicoMot = labelTime; }
       if (motivacion < motMin) { motMin = motivacion; }
       motSuma += motivacion;
@@ -48,7 +46,6 @@ export class DatosGrafica {
       this.filas.push([{ v: labelTime, f: labelTime }, motivacion, energia]);
     }
 
-    // Guardamos las estadísticas calculadas
     this.estadisticas = {
         motPromedio: (motSuma / cantidad).toFixed(1),
         motMax: motMax.toFixed(1),

@@ -32,7 +32,6 @@ class GestorGrafica {
   }
 
   iniciar() {
-    // Configurar Navegación SPA (Menú Funcional Restaurado)
     this.configurarMenu();
 
     google.charts.load('current', { packages: ['corechart', 'bar'] });
@@ -50,22 +49,17 @@ class GestorGrafica {
         boton.addEventListener('click', (e) => {
             e.preventDefault();
             
-            // Remueve clase activa de todos
             botonesMenu.forEach(b => b.classList.remove('active-link'));
-            // Agrega clase activa al clicado
             boton.classList.add('active-link');
             
-            // Oculta todas las secciones
             secciones.forEach(sec => sec.classList.add('d-none'));
             
-            // Muestra la sección deseada
             const targetId = boton.getAttribute('data-target');
             const targetSection = document.getElementById(targetId);
             
             if (targetSection) {
                 targetSection.classList.remove('d-none');
                 
-                // Si vuelve a la pestaña de inicio, redibuja la gráfica para evitar errores de renderizado
                 if (targetId === 'seccion-inicio' && this.chart) {
                     this.dibujarGrafica();
                 }
@@ -96,15 +90,12 @@ class GestorGrafica {
   actualizarPanelResumen() {
       const stats = this.misDatos.obtenerEstadisticas();
 
-      // Actualizar Tarjeta Motivación
       document.getElementById('res-mot-prom').textContent = stats.motPromedio;
       document.getElementById('res-mot-desc').innerHTML = `Pico: ${stats.motMax} a las ${stats.horaPicoMot} | Mín: ${stats.motMin}`;
 
-      // Actualizar Tarjeta Energía
       document.getElementById('res-ene-prom').textContent = stats.enePromedio;
       document.getElementById('res-ene-desc').innerHTML = `Pico: ${stats.eneMax} a las ${stats.horaPicoEne} | Mín: ${stats.eneMin}`;
 
-      // Actualizar Tarjeta Rendimiento
       document.getElementById('res-prod-prom').textContent = stats.rendimientoGlobal;
       document.getElementById('res-prod-desc').innerHTML = `Basado en ${stats.totalMediciones} mediciones dinámicas`;
   }
@@ -130,9 +121,10 @@ class GestorGrafica {
         });
     }
     
-    this.chart.draw(dataTable, this.misOpciones.obtenerConfiguracion());
+    // Pasamos el valor actual del slider para que las opciones se ajusten y no se amontonen
+    const valorSlider = parseInt(this.slider.value);
+    this.chart.draw(dataTable, this.misOpciones.obtenerConfiguracion(valorSlider));
     
-    // Al finalizar de dibujar, actualizamos los datos del resumen
     this.actualizarPanelResumen();
   }
 
