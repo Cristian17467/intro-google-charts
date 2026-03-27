@@ -1,126 +1,128 @@
-/* Importación de fuentes */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;600&display=swap');
+/* --- ESTILOS GENERALES Y FONDO --- */
+:root {
+    /* Color Champán/Oro metálico premium */
+    --copper-accent: #cd7f32; 
+    --copper-accent-rich: #b87333; 
+    --gold-pale: #e6e0d3; /* Oro pálido para acentos sutiles */
+    
+    /* Fondo azul oscuro profundo sutil */
+    --app-bg-color: #000c2a; 
+    
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.03); /* Muy translúcido */
+    --glass-border: rgba(255, 255, 255, 0.08); /* Borde sutil */
+    --glass-blur: blur(15px); /* Desenfoque sutil */
+}
 
-/* --- FONDO DE PÁGINA PREMIUM --- */
 body {
-    /* Un fondo oscuro profundo con sutiles destellos de luz para resaltar el Glassmorphism */
-    background-color: #060b14;
-    background-image: 
-        radial-gradient(at 0% 0%, rgba(13, 30, 70, 0.8) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(30, 15, 45, 0.8) 0px, transparent 50%);
-    background-attachment: fixed;
-    color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Fondo con gradiente radial sutil para mayor profundidad */
+    background: radial-gradient(circle, #0a1128 0%, #000c2a 100%);
+    color: #fff;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    margin: 0;
-    font-family: 'Montserrat', sans-serif;
 }
 
-/* --- CLASES GLASSMORPHISM PREMIUM --- */
-.glass-premium {
-    background: rgba(10, 15, 30, 0.65);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+/* --- CLASES GLASSMORPHISM --- */
+.glass-nav, .glass-footer, .glass-panel, .glass-controls {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-nav {
+    border-radius: 0 0 12px 12px;
+    border-top: none;
+}
+
+.glass-footer {
+    border-radius: 12px 12px 0 0;
+    border-bottom: none;
+    margin-top: auto;
 }
 
 .glass-panel {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 2.5rem;
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02), 0 10px 30px rgba(0,0,0,0.3);
+    border-radius: 20px;
 }
 
-/* --- TIPOGRAFÍA Y COLORES ELEGANTES --- */
-/* Un color dorado champán/cobre pulido muy profesional */
-.text-elegant { 
-    color: #e6c88a; 
-    text-shadow: 0 0 15px rgba(230, 200, 138, 0.2);
+.glass-controls {
+    background: rgba(255, 255, 255, 0.02); /* Un poquito más oscuro */
+    border-color: rgba(255, 255, 255, 0.05);
 }
 
-.font-montserrat { font-family: 'Montserrat', sans-serif; }
-.tracking-wide { letter-spacing: 1.5px; }
+/* --- TÍTULOS Y ETIQUETAS ELEGANTES (CSS HTML) --- */
+.premium-title {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--copper-accent); /* Color Cobre Elegante */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
 
 .chart-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-    letter-spacing: 2px;
-}
-
-.axis-label {
-    font-family: 'Cinzel', serif;
-    font-size: 1.4rem;
-    letter-spacing: 3px;
-    margin-top: -15px; /* Acerca el texto a la gráfica */
-}
-
-/* --- MENÚ NAVBAR --- */
-.nav-hover { transition: color 0.3s ease; }
-.nav-hover:hover { color: #e6c88a !important; }
-.active-link { border-bottom: 2px solid #e6c88a; }
-
-/* --- ICONOS SOCIALES FOOTER --- */
-.social-icon {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 1.5rem;
-    transition: all 0.3s ease;
-}
-.social-icon:hover {
-    color: #e6c88a;
-    transform: translateY(-3px);
-}
-
-/* --- CONTROLES Y LEYENDA --- */
-.controls-text {
-    font-size: 1.1rem;
-    font-weight: 300;
+    font-size: 2.5rem;
     letter-spacing: 1px;
 }
 
-.dynamic-value {
-    font-size: 1.6rem;
-    font-weight: 600;
-    font-family: 'Cinzel', serif;
+.axis-label {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--copper-accent-rich); /* Color Cobre Elegante Rico */
+    margin-top: -15px; /* Acerca el texto a la gráfica */
 }
 
+/* --- ÁREA DEL GRÁFICO (PARA EL CONTENEDOR) --- */
+#chart_div {
+    width: 100%;
+    height: 450px; /* Tamaño por defecto */
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+/* --- CONTROLES --- */
+.dynamic-value {
+    color: var(--copper-accent); /* Resaltar valor */
+}
+
+/* Personalización del Slider (form-range de Bootstrap) */
+input[type="range"].form-range {
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+input[type="range"].form-range::-webkit-slider-thumb {
+    background: var(--gold-pale); /* Pulgar Oro Pálido */
+}
+
+input[type="range"].form-range::-moz-range-thumb {
+    background: var(--gold-pale); /* Pulgar Oro Pálido */
+}
+
+/* --- LEYENDA --- */
 .color-box {
     width: 18px;
     height: 18px;
     border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-}
-.bg-chart-blue { background-color: #0047ab; }
-.bg-chart-red { background-color: #c0392b; }
-
-/* --- SLIDER PERSONALIZADO --- */
-.custom-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-    outline: none;
 }
 
-.custom-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #e6c88a;
-    cursor: pointer;
-    box-shadow: 0 0 15px rgba(230, 200, 138, 0.6);
-    transition: transform 0.2s;
+/* --- FOOTER ICONOS --- */
+.bi-github, .bi-linkedin, .bi-twitter-x, .bi-instagram {
+    transition: color 0.3s ease;
 }
 
-.custom-slider::-webkit-slider-thumb:hover {
-    transform: scale(1.2);
+.bi-github:hover, .bi-linkedin:hover, .bi-twitter-x:hover, .bi-instagram:hover {
+    color: var(--copper-accent);
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 992px) {
+    .chart-title { font-size: 2.2rem; }
+    #chart_div { height: 350px; }
 }

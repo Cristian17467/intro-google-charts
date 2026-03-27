@@ -18,7 +18,14 @@ export class OpcionesGrafica {
       },
       vAxis: {
         title: 'Rating (scale of 1-10)', 
-        titleTextStyle: { color: 'rgba(255, 255, 255, 0.5)', italic: true, fontName: 'Montserrat' },
+        // --- AQUÍ ESTÁ EL CAMBIO PREMIUM PARA EL TÍTULO DEL EJE Y ---
+        titleTextStyle: { 
+          color: '#e6c88a',         // Color champán/oro metálico
+          fontName: 'Crimson Pro',  // Misma fuente elegante del título principal
+          fontSize: 18,             // Letra un poco más grande
+          bold: true,               // En negritas para resaltar
+          italic: false             // Quitamos la cursiva para que se vea más imponente
+        },
         textStyle: { color: 'rgba(255, 255, 255, 0.7)', fontName: 'Montserrat' },
         gridlines: { color: 'rgba(255, 255, 255, 0.05)' },
         viewWindow: { min: 0, max: 10 }
