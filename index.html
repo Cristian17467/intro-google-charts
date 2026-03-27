@@ -46,52 +46,7 @@
                 <h1 class="chart-title text-elegant">MOTIVATION AND ENERGY LEVEL THROUGHOUT THE DAY</h1>
             </div>
 
-            <div class="glass-panel text-center w-100 mx-auto mb-5" style="max-width: 1100px;">
-                <h2 class="chart-title text-elegant mb-4" style="font-size: 2rem;">📊 DASHBOARD RESUMEN DE ACTIVIDAD - ALTA GAMA</h2>
-                
-                <div class="row g-4 justify-content-center">
-                    <div class="col-12 col-md-4">
-                        <div class="summary-metric-card text-start">
-                            <div class="d-flex align-items-center gap-2 mb-3">
-                                <i class="bi bi-target fs-3" style="color: #0047ab;"></i>
-                                <h4 class="fw-bold text-elegant font-montserrat tracking-wide mb-0">Motivación | <span class="fw-light text-white-50">Impulso...</span></h4>
-                            </div>
-                            <div class="text-center">
-                                <span class="display-glow text-elegant">5.2</span><span class="fs-4 text-elegant">/ 10</span>
-                                <div class="fs-6 text-white-50 font-montserrat mt-2">Pico: 10 a las 12:00 pm | Mín: 1</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="col-12 col-md-4">
-                        <div class="summary-metric-card text-start">
-                            <div class="d-flex align-items-center gap-2 mb-3">
-                                <i class="bi bi-lightning fs-3" style="color: #c0392b;"></i>
-                                <h4 class="fw-bold text-elegant font-montserrat tracking-wide mb-0">Energía | <span class="fw-light text-white-50">Vitalidad...</span></h4>
-                            </div>
-                            <div class="text-center">
-                                <span class="display-glow text-elegant">5.6</span><span class="fs-4 text-elegant">/ 10</span>
-                                <div class="fs-6 text-white-50 font-montserrat mt-2">Pico: 10 a las 12:00 pm | Mín: 0.8</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="col-12 col-md-4">
-                        <div class="summary-metric-card text-start">
-                            <div class="d-flex align-items-center gap-2 mb-3">
-                                <i class="bi bi-rocket fs-3" style="color: #e6c88a;"></i>
-                                <h4 class="fw-bold text-elegant font-montserrat tracking-wide mb-0">Productividad | <span class="fw-light text-white-50">Rendimiento...</span></h4>
-                            </div>
-                            <div class="text-center">
-                                <span class="display-glow text-elegant">5.4</span><span class="fs-4 text-elegant">/ 10</span>
-                                <div class="fs-6 text-white-50 font-montserrat mt-2">Basado en 18 mediciones</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div id="chart_div" class="w-100" style="max-width: 1200px; height: 550px;"></div>
+            <div id="chart_div" class="w-100" style="max-width: 1200px; height: 500px;"></div>
             
             <div id="panel_detalles" class="alert glass-panel text-light d-none rounded-4 shadow-lg mt-2 mb-3 mx-auto border-0 text-center" style="max-width: 500px; padding: 1.5rem;">
                 <h5 class="fw-bold text-elegant mb-2">Detalles de la medición</h5>
@@ -111,7 +66,7 @@
                 </div>
             </div>
 
-            <div class="glass-panel text-center mb-4 w-100 mx-auto mt-2" style="max-width: 600px;">
+            <div class="glass-panel text-center mb-5 w-100 mx-auto" style="max-width: 600px;">
                 <div class="slider-label d-flex align-items-center justify-content-center gap-3">
                     <i class="bi bi-sliders text-elegant fs-4"></i>
                     <span class="controls-text text-white-50 fs-6 tracking-wide fw-light">NÚMERO DE MEDICIONES A GENERAR:</span> 
@@ -119,6 +74,55 @@
                 </div>
                 <input type="range" class="form-range custom-slider mt-3" id="puntosSlider" min="5" max="20" value="20" step="1">
             </div>
+
+            <div class="glass-panel text-center w-100 mx-auto mb-3" style="max-width: 1100px;">
+                <div class="d-flex align-items-center justify-content-center gap-3 mb-4">
+                    <i class="bi bi-bar-chart-steps text-elegant fs-2"></i>
+                    <h2 class="chart-title text-elegant mb-0" style="font-size: 1.8rem;">DASHBOARD RESUMEN DE ACTIVIDAD - ALTA GAMA</h2>
+                </div>
+                
+                <div class="row g-4 justify-content-center">
+                    <div class="col-12 col-md-4">
+                        <div class="summary-metric-card text-start">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <i class="bi bi-target fs-3" style="color: #0047ab;"></i>
+                                <h4 class="fw-bold text-elegant font-montserrat tracking-wide mb-0">Motivación | <span class="fw-light text-white-50">Promedio</span></h4>
+                            </div>
+                            <div class="text-center">
+                                <span id="res-mot-prom" class="display-glow text-elegant">0.0</span><span class="fs-4 text-elegant">/ 10</span>
+                                <div id="res-mot-desc" class="fs-6 text-white-50 font-montserrat mt-2">Pico: 0 a las --:-- | Mín: 0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-4">
+                        <div class="summary-metric-card text-start">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <i class="bi bi-lightning fs-3" style="color: #c0392b;"></i>
+                                <h4 class="fw-bold text-elegant font-montserrat tracking-wide mb-0">Energía | <span class="fw-light text-white-50">Promedio</span></h4>
+                            </div>
+                            <div class="text-center">
+                                <span id="res-ene-prom" class="display-glow text-elegant">0.0</span><span class="fs-4 text-elegant">/ 10</span>
+                                <div id="res-ene-desc" class="fs-6 text-white-50 font-montserrat mt-2">Pico: 0 a las --:-- | Mín: 0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-4">
+                        <div class="summary-metric-card text-start">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <i class="bi bi-rocket fs-3" style="color: #e6c88a;"></i>
+                                <h4 class="fw-bold text-elegant font-montserrat tracking-wide mb-0">Rendimiento | <span class="fw-light text-white-50">Global</span></h4>
+                            </div>
+                            <div class="text-center">
+                                <span id="res-prod-prom" class="display-glow text-elegant">0.0</span><span class="fs-4 text-elegant">/ 10</span>
+                                <div id="res-prod-desc" class="fs-6 text-white-50 font-montserrat mt-2">Basado en 20 mediciones</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </section>
 
         <section id="seccion-reportes" class="w-100 d-none flex-column align-items-center view-section" style="max-width: 1000px;">
@@ -141,20 +145,17 @@
     
     <footer class="footer glass-footer-premium mt-auto py-3 w-100">
         <div class="container-fluid px-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-            
             <div class="text-center text-md-start w-100">
                 <p class="mb-0 text-light font-montserrat fs-6">
                     Desarrollado con <i class="bi bi-code-slash text-elegant mx-1"></i> por <strong class="text-elegant tracking-wide">Tu Nombre Aquí</strong> © <span class="year">2026</span>
                 </p>
             </div>
-            
             <div class="d-flex gap-3 justify-content-center justify-content-md-end w-100">
                 <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
                 <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
                 <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
                 <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
             </div>
-            
         </div>
     </footer>
 

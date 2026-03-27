@@ -1,9 +1,8 @@
-/* Importación de fuentes */
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;600&display=swap');
 
-/* --- FONDO DE PÁGINA PREMIUM PERFECCIONADO --- */
+/* FONDO Y ESTRUCTURA GLOBAL */
 body {
-    background-color: #03050a; /* Un negro abisal aún más profundo */
+    background-color: #03050a;
     background-image: 
         radial-gradient(ellipse at top, rgba(15, 35, 75, 0.4) 0%, transparent 60%),
         radial-gradient(ellipse at bottom, rgba(20, 10, 35, 0.5) 0%, transparent 70%),
@@ -17,7 +16,7 @@ body {
     font-family: 'Montserrat', sans-serif;
 }
 
-/* --- CLASES GLASSMORPHISM PREMIUM --- */
+/* CLASES GLASSMORPHISM PREMIUM */
 .glass-premium {
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(6, 11, 20, 0.85));
     backdrop-filter: blur(25px);
@@ -44,16 +43,14 @@ body {
     box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.01), 0 10px 30px rgba(0,0,0,0.5);
 }
 
-/* --- TIPOGRAFÍA Y COLORES ELEGANTES --- */
+/* TIPOGRAFÍA ELEGANTE */
 .text-elegant { 
     color: #e6c88a; 
     text-shadow: 0 0 15px rgba(230, 200, 138, 0.3);
 }
-
 .font-montserrat { font-family: 'Montserrat', sans-serif; }
 .tracking-wide { letter-spacing: 1.5px; }
 
-/* Efecto de Texto Metálico para Títulos del Navbar */
 .brand-title {
     background: linear-gradient(to right, #e6c88a, #ffffff, #e6c88a);
     -webkit-background-clip: text;
@@ -79,7 +76,7 @@ body {
     text-transform: uppercase;
 }
 
-/* --- MENÚ NAVBAR ANIMADO --- */
+/* MENÚ NAVBAR ANIMADO (SPA) */
 .nav-link {
     font-family: 'Cinzel', serif;
     font-size: 1.1rem;
@@ -113,7 +110,7 @@ body {
     width: 100%;
 }
 
-/* --- ICONOS SOCIALES FOOTER (Efecto Lujo Mantenido) --- */
+/* REDES SOCIALES */
 .social-icon {
     color: rgba(230, 200, 138, 0.6);
     font-size: 1.5rem;
@@ -128,7 +125,6 @@ body {
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     text-decoration: none;
 }
-
 .social-icon:hover {
     color: #03050a;
     background: #e6c88a;
@@ -137,7 +133,7 @@ body {
     transform: translateY(-5px) scale(1.1);
 }
 
-/* --- CONTROLES Y LEYENDA --- */
+/* CONTROLES Y LEYENDA */
 .dynamic-value {
     font-size: 2.2rem;
     font-weight: 700;
@@ -154,7 +150,7 @@ body {
 .bg-chart-blue { background-color: #0047ab; }
 .bg-chart-red { background-color: #c0392b; }
 
-/* --- SLIDER PERSONALIZADO --- */
+/* SLIDER PERSONALIZADO */
 .custom-slider {
     -webkit-appearance: none;
     appearance: none;
@@ -180,19 +176,16 @@ body {
     transform: scale(1.2);
 }
 
-/* --- ANIMACIÓN PARA EL CAMBIO DE VISTAS (NAVBAR SPA) --- */
+/* SPA VIEW SECTIONS */
 .view-section {
-    opacity: 0;
-    transform: translateY(15px);
-    transition: all 0.5s ease-out;
-}
-
-.fade-in {
     opacity: 1;
-    transform: translateY(0);
+    transition: opacity 0.4s ease-in-out;
+}
+.d-none {
+    display: none !important;
 }
 
-/* --- NUEVAS CLASES PARA EL PANEL DE RESUMEN PREMIUM (Imagen 11) --- */
+/* PANEL RESUMEN DINÁMICO */
 .summary-metric-card {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -213,35 +206,26 @@ body {
     text-shadow: 0 0 25px rgba(230, 200, 138, 0.3);
 }
 
-/* --- ANIMACIÓN DE PULSO DE LUZ PARA INTERACCIONES (SLIDER) --- */
 @keyframes pulse-glow {
-    0% {
-        text-shadow: 0 0 15px rgba(230, 200, 138, 0.3);
-    }
-    50% {
-        text-shadow: 0 0 30px rgba(230, 200, 138, 0.8), 0 0 10px rgba(255, 255, 255, 0.5);
-    }
-    100% {
-        text-shadow: 0 0 15px rgba(230, 200, 138, 0.3);
-    }
+    0% { text-shadow: 0 0 15px rgba(230, 200, 138, 0.3); }
+    50% { text-shadow: 0 0 30px rgba(230, 200, 138, 0.8), 0 0 10px rgba(255, 255, 255, 0.5); }
+    100% { text-shadow: 0 0 15px rgba(230, 200, 138, 0.3); }
 }
 
 .pulse-interaction {
     animation: pulse-glow 0.8s ease-out;
 }
 
-/* --- REGLAS DE RESPONSIVIDAD (MÓVILES Y TABLETS MANTENIDAS) --- */
+/* RESPONSIVIDAD */
 @media (max-width: 992px) {
     .chart-title { font-size: 1.8rem; }
-    #chart_div { height: 450px !important; }
+    #chart_div { height: 400px !important; }
 }
 
 @media (max-width: 768px) {
-    .chart-title {
-        font-size: 1.4rem;
-        letter-spacing: 1px;
-    }
+    .chart-title { font-size: 1.4rem; letter-spacing: 1px; }
     #chart_div { height: 350px !important; }
     .glass-panel { padding: 1.5rem 1rem; }
     .axis-label { font-size: 1.1rem; }
+    .display-glow { font-size: 2.8rem; }
 }

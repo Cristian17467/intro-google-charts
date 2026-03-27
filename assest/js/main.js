@@ -14,11 +14,9 @@ class GestorGrafica {
     this.misOpciones = new OpcionesGrafica();
     this.chart = null; 
 
-    // Generamos los datos iniciales
     const valorInicial = parseInt(this.slider.value);
     this.misDatos.generarDatosAleatorios(valorInicial);
 
-    // Favicon Dinámico Premium (Mantenido)
     const iconoGrafica = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>";
     this.establecerFavicon(iconoGrafica);
   }
@@ -34,13 +32,45 @@ class GestorGrafica {
   }
 
   iniciar() {
-    // Cargar paquetes de Google Charts
+    // Configurar Navegación SPA (Menú Funcional Restaurado)
+    this.configurarMenu();
+
     google.charts.load('current', { packages: ['corechart', 'bar'] });
-    
-    // Callback al cargar
     google.charts.setOnLoadCallback(() => {
       this.dibujarGrafica();
       this.configurarEventos();
+    });
+  }
+
+  configurarMenu() {
+    const botonesMenu = document.querySelectorAll('.menu-btn');
+    const secciones = document.querySelectorAll('.view-section');
+
+    botonesMenu.forEach(boton => {
+        boton.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Remueve clase activa de todos
+            botonesMenu.forEach(b => b.classList.remove('active-link'));
+            // Agrega clase activa al clicado
+            boton.classList.add('active-link');
+            
+            // Oculta todas las secciones
+            secciones.forEach(sec => sec.classList.add('d-none'));
+            
+            // Muestra la sección deseada
+            const targetId = boton.getAttribute('data-target');
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                targetSection.classList.remove('d-none');
+                
+                // Si vuelve a la pestaña de inicio, redibuja la gráfica para evitar errores de renderizado
+                if (targetId === 'seccion-inicio' && this.chart) {
+                    this.dibujarGrafica();
+                }
+            }
+        });
     });
   }
 
@@ -49,10 +79,8 @@ class GestorGrafica {
       const nuevaCantidad = parseInt(evento.target.value);
       this.textoSlider.textContent = nuevaCantidad;
       
-      // --- INTERACCIÓN DE PULSO DE LUZ PREMIUM ---
-      // Removemos y agregamos la clase para reiniciar la animación
       this.textoSlider.classList.remove('pulse-interaction');
-      void this.textoSlider.offsetWidth; // Forzar reflujo de layout
+      void this.textoSlider.offsetWidth; 
       this.textoSlider.classList.add('pulse-interaction');
       
       this.ocultarDetalles(); 
@@ -60,10 +88,25 @@ class GestorGrafica {
       this.dibujarGrafica();
     });
 
-    // Gráfica responsiva
     window.addEventListener('resize', () => {
         if(this.chart) this.dibujarGrafica();
     });
+  }
+
+  actualizarPanelResumen() {
+      const stats = this.misDatos.obtenerEstadisticas();
+
+      // Actualizar Tarjeta Motivación
+      document.getElementById('res-mot-prom').textContent = stats.motPromedio;
+      document.getElementById('res-mot-desc').innerHTML = `Pico: ${stats.motMax} a las ${stats.horaPicoMot} | Mín: ${stats.motMin}`;
+
+      // Actualizar Tarjeta Energía
+      document.getElementById('res-ene-prom').textContent = stats.enePromedio;
+      document.getElementById('res-ene-desc').innerHTML = `Pico: ${stats.eneMax} a las ${stats.horaPicoEne} | Mín: ${stats.eneMin}`;
+
+      // Actualizar Tarjeta Rendimiento
+      document.getElementById('res-prod-prom').textContent = stats.rendimientoGlobal;
+      document.getElementById('res-prod-desc').innerHTML = `Basado en ${stats.totalMediciones} mediciones dinámicas`;
   }
 
   dibujarGrafica() {
@@ -73,7 +116,7 @@ class GestorGrafica {
     dataTable.addColumn('number', 'Energy Level');
     
     const filasArray = this.misDatos.obtenerFilas();
-    if(filasArray.length === 0) return; // Evitar error si no hay filas
+    if(filasArray.length === 0) return; 
 
     dataTable.addRows(filasArray);
 
@@ -82,14 +125,15 @@ class GestorGrafica {
             document.getElementById(this.idContenedor)
         );
 
-        // Interactividad al hacer clic
         google.visualization.events.addListener(this.chart, 'select', () => {
             this.manejarSeleccion(dataTable);
         });
     }
     
-    // Dibujar con las opciones premium MANTENIDAS
     this.chart.draw(dataTable, this.misOpciones.obtenerConfiguracion());
+    
+    // Al finalizar de dibujar, actualizamos los datos del resumen
+    this.actualizarPanelResumen();
   }
 
   manejarSeleccion(dataTable) {
@@ -97,14 +141,12 @@ class GestorGrafica {
 
     if (seleccion.length > 0) {
         const fila = seleccion[0].row;
-        const columna = seleccion[0].column; // 1 para Motivación, 2 para Energía
+        const columna = seleccion[0].column; 
 
         if (fila !== null && columna !== null) {
             const horaFormateada = dataTable.getFormattedValue(fila, 0);
             const nombreSerie = dataTable.getColumnLabel(columna);
             const valorExacto = dataTable.getValue(fila, columna);
-
-            // Cambiamos el color del texto dependiendo de la columna seleccionada
             const colorTexto = columna === 1 ? '#0047ab' : '#c0392b';
 
             this.textoDetalles.innerHTML = `
@@ -127,6 +169,5 @@ class GestorGrafica {
   }
 }
 
-// Ejecución
 const miGraficaApp = new GestorGrafica('chart_div', 'puntosSlider', 'valorSlider');
 miGraficaApp.iniciar();

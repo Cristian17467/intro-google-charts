@@ -1,60 +1,70 @@
 export class DatosGrafica {
   constructor() {
     this.filas = [];
+    this.estadisticas = {}; // Aquí guardaremos los datos para el resumen dinámico
   }
 
   generarDatosAleatorios(cantidad) {
     this.filas = []; 
-    // Mantenemos el rango del día de 8 AM a 6 PM (10 horas)
     const startTimeHours = 8.0;
     const dayRangeHours = 10.0;
-    const noonTimeHours = 12.0; // El mediodía
+    const noonTimeHours = 12.0; 
     
-    // Parámetros de la curva premium
-    const peakRatingMot = 9.3;  // Pico de motivación cerca de 10
-    const peakRatingEne = 9.8;  // Pico de energía más alto
-    const varianceMot = 10;     // Qué tan ancha es la curva de motivación
-    const varianceEne = 12;     // La energía se mantiene alta un poco más
+    const peakRatingMot = 9.3;  
+    const peakRatingEne = 9.8;  
+    const varianceMot = 10;     
+    const varianceEne = 12;     
+
+    // Variables para calcular estadísticas en tiempo real
+    let motMax = 0, motMin = 10, motSuma = 0;
+    let eneMax = 0, eneMin = 10, eneSuma = 0;
+    let horaPicoMot = "", horaPicoEne = "";
 
     for (let i = 0; i < cantidad; i++) {
-      // Calculamos la hora exacta de esta medición dentro del rango del día
-      // Progreso va de 0.0 a 1.0 a lo largo de las mediciones
       const progreso = cantidad > 1 ? i / (cantidad - 1) : 0;
       const currentHour = startTimeHours + progreso * dayRangeHours;
-      
-      // Creamos la etiqueta formateada para el eje X (como 8:00 AM)
       const labelTime = this.formatHourToLabel(currentHour);
 
-      // --- LA NUEVA CURVA GAUSSIANA PREMIUM (PIco a mediodía) ---
-      // Distancia en horas al mediodía (puede ser negativa antes, positiva después)
       const currentHourFractionFromNoon = (currentHour - noonTimeHours);
       
-      // Calculamos el Rating base siguiendo una función gaussiana (curva premium)
-      // Rating = Pico * e^(- (distancia^2) / (2 * varianza))
       let baseRatingMot = peakRatingMot * Math.exp(-(Math.pow(currentHourFractionFromNoon, 2)) / (2 * varianceMot));
       let baseRatingEne = peakRatingEne * Math.exp(-(Math.pow(currentHourFractionFromNoon, 2)) / (2 * varianceEne));
 
-      // Añadimos un ruido aleatorio premium sutil (+ o - 0.7) para mayor realismo
       const noiseMot = (Math.random() * 1.4) - 0.7; 
       const noiseEne = (Math.random() * 1.4) - 0.7;
 
-      // Sumamos la base + el ruido
-      let motivacion = baseRatingMot + noiseMot;
-      let energia = baseRatingEne + noiseEne;
+      let motivacion = parseFloat(Math.max(0, Math.min(10, baseRatingMot + noiseMot)).toFixed(1));
+      let energia = parseFloat(Math.max(0, Math.min(10, baseRatingEne + noiseEne)).toFixed(1));
 
-      // Asegurar que ningún número se pase de 10 ni baje de 0
-      motivacion = Math.max(0, Math.min(10, motivacion)).toFixed(1);
-      energia = Math.max(0, Math.min(10, energia)).toFixed(1);
+      // Lógica de cálculo de estadísticas
+      if (motivacion > motMax) { motMax = motivacion; horaPicoMot = labelTime; }
+      if (motivacion < motMin) { motMin = motivacion; }
+      motSuma += motivacion;
 
-      this.filas.push([
-        { v: labelTime, f: labelTime }, // v para valor ordenado, f para texto mostrado
-        parseFloat(motivacion),
-        parseFloat(energia)
-      ]);
+      if (energia > eneMax) { eneMax = energia; horaPicoEne = labelTime; }
+      if (energia < eneMin) { eneMin = energia; }
+      eneSuma += energia;
+
+      this.filas.push([{ v: labelTime, f: labelTime }, motivacion, energia]);
     }
+
+    // Guardamos las estadísticas calculadas
+    this.estadisticas = {
+        motPromedio: (motSuma / cantidad).toFixed(1),
+        motMax: motMax.toFixed(1),
+        motMin: motMin.toFixed(1),
+        horaPicoMot: horaPicoMot,
+        
+        enePromedio: (eneSuma / cantidad).toFixed(1),
+        eneMax: eneMax.toFixed(1),
+        eneMin: eneMin.toFixed(1),
+        horaPicoEne: horaPicoEne,
+        
+        rendimientoGlobal: (((motSuma + eneSuma) / 2) / cantidad).toFixed(1),
+        totalMediciones: cantidad
+    };
   }
 
-  // Pequeña función auxiliar para formatear horas decimales
   formatHourToLabel(decimalHour) {
     let hours = Math.floor(decimalHour);
     let minutes = Math.round((decimalHour - hours) * 60);
@@ -75,5 +85,9 @@ export class DatosGrafica {
 
   obtenerFilas() {
     return this.filas;
+  }
+
+  obtenerEstadisticas() {
+    return this.estadisticas;
   }
 }

@@ -1,15 +1,17 @@
 export class OpcionesGrafica {
   constructor() {
-    // Configuración premium MANTENIDA
     this.configuracion = {
       title: null, 
-      legend: { position: 'none' }, // Ocultamos la de Google porque hicimos la nuestra personalizada
+      legend: { position: 'none' }, 
       backgroundColor: 'transparent',
-      colors: ['#0047ab', '#c0392b'], // Azul profundo y Rojo granate
+      colors: ['#0047ab', '#c0392b'], 
+      
+      // LÍNEAS DE TENDENCIA REACTIVADAS (Ajustadas a curva polinomial de grado 2 para que sigan el arco del día)
       trendlines: {
-        0: { type: 'linear', lineWidth: 3, opacity: 0.5 },
-        1: { type: 'exponential', lineWidth: 3, opacity: 0.5 },
+        0: { type: 'polynomial', degree: 2, lineWidth: 3, opacity: 0.6, visibleInLegend: false }, // Tendencia Azul
+        1: { type: 'polynomial', degree: 2, lineWidth: 3, opacity: 0.6, visibleInLegend: false }, // Tendencia Roja
       },
+
       hAxis: {
         title: null, 
         textStyle: { color: '#e6c88a', fontSize: 13, fontName: 'Cinzel', bold: true },
@@ -30,8 +32,6 @@ export class OpcionesGrafica {
         viewWindow: { min: 0, max: 10 }
       },
       animation: { duration: 800, easing: 'out' },
-      
-      // Mantenemos la gráfica ALTA como solicitaste en el historial
       chartArea: { width: '85%', height: '75%', top: 20, bottom: 40 } 
     };
   }
