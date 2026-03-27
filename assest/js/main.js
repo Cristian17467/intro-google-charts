@@ -50,7 +50,7 @@ class GestorGrafica {
       this.dibujarGrafica();
     });
 
-    // Hace la gráfica responsiva al cambiar el tamaño de la ventana
+    // Gráfica responsiva
     window.addEventListener('resize', () => {
         if(this.chart) this.dibujarGrafica();
     });
@@ -88,8 +88,8 @@ class GestorGrafica {
             const nombreSerie = dataTable.getColumnLabel(columna);
             const valorExacto = dataTable.getValue(fila, columna);
 
-            // Cambiamos el color del texto a Cobre si es energía o azul si es motivación
-            const colorTexto = columna === 1 ? '#5dade2' : '#cd7f32';
+            // Cambiamos el color del texto dependiendo de la columna seleccionada
+            const colorTexto = columna === 1 ? '#0047ab' : '#c0392b';
 
             this.textoDetalles.innerHTML = `
                 A las <strong>${horaFormateada}</strong>, tu nivel de 
